@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JZX Fuel | AI 饮食助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="brand-row">
+            <p class="eyebrow">JZX Fuel</p>
+            <span class="mini-tag">AI 饮食助手</span>
+          </div>
+          <h1>让饮食建议真正落地。</h1>
+          <p class="hero-text">
+            不再只会给你三文鱼和牛油果。JZX Fuel 会结合训练目标、预算、食堂场景、
+            地区口味和忌口，给出年轻人真的能执行的每餐安排。
+          </p>
+          <div class="hero-points">
+            <span>食堂可执行</span>
+            <span>预算更现实</span>
+            <span>训练场景更细</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="card-badge">更像真产品的逻辑</div>
+          <strong>先算热量，再给你今天能吃什么。</strong>
+          <p>
+            支持健身党、大学生、年轻上班族三类人群，优先输出食堂、外卖、便利店、
+            家常四种场景的低成本实用方案。
+          </p>
+          <div class="hero-list">
+            <span>鸡胸肉替代三文鱼</span>
+            <span>土豆/香蕉替代牛油果</span>
+            <span>每餐热量区间 + 点餐建议</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel form-panel">
+          <div class="panel-head">
+            <h2>个人档案</h2>
+            <p>先把你的目标、预算和饮食环境说清楚，AI 才能给出更实在的建议。</p>
+          </div>
+
+          <form id="planner-form" class="planner-form">
+            <label>
+              <span>姓名</span>
+              <input type="text" id="name" placeholder="例如：小林" />
+            </label>
+
+            <div class="grid two">
+              <label>
+                <span>用户类型</span>
+                <select id="audience">
+                  <option value="student" selected>大学生</option>
+                  <option value="fitness">健身党</option>
+                  <option value="young_professional">年轻上班族</option>
+                </select>
+              </label>
+
+              <label>
+                <span>性别</span>
+                <select id="gender">
+                  <option value="male">男</option>
+                  <option value="female">女</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid two">
+              <label>
+                <span>年龄</span>
+                <input type="number" id="age" min="12" max="80" value="22" />
+              </label>
+
+              <label>
+                <span>目标</span>
+                <select id="goal">
+                  <option value="cut" selected>减脂</option>
+                  <option value="maintain">维持</option>
+                  <option value="bulk">增肌</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid two">
+              <label>
+                <span>身高(cm)</span>
+                <input type="number" id="height" min="120" max="230" value="175" />
+              </label>
+
+              <label>
+                <span>体重(kg)</span>
+                <input type="number" id="weight" min="30" max="250" value="70" step="0.1" />
+              </label>
+            </div>
+
+            <div class="grid two">
+              <label>
+                <span>运动强度</span>
+                <select id="activity">
+                  <option value="1.2">久坐，几乎不运动</option>
+                  <option value="1.375">轻度运动 1-3 次</option>
+                  <option value="1.55" selected>中等运动 3-5 次</option>
+                  <option value="1.725">高强度训练 6-7 次</option>
+                  <option value="1.9">高强度训练 + 体力劳动</option>
+                </select>
+              </label>
+
+              <label>
+                <span>每日餐数</span>
+                <select id="meals">
+                  <option value="3">3 餐</option>
+                  <option value="4" selected>4 餐</option>
+                  <option value="5">5 餐</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid two">
+              <label>
+                <span>饮食场景</span>
+                <select id="scenario">
+                  <option value="cafeteria" selected>学校食堂</option>
+                  <option value="takeout">外卖</option>
+                  <option value="convenience">便利店</option>
+                  <option value="home">家常做饭</option>
+                </select>
+              </label>
+
+              <label>
+                <span>预算档位</span>
+                <select id="budget">
+                  <option value="low" selected>省钱型</option>
+                  <option value="mid">均衡型</option>
+                  <option value="high">提升型</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid two">
+              <label>
+                <span>饮食风格</span>
+                <select id="preference">
+                  <option value="balanced" selected>均衡饮食</option>
+                  <option value="high_protein">高蛋白</option>
+                  <option value="low_carb">控碳</option>
+                </select>
+              </label>
+
+              <label>
+                <span>地区口味</span>
+                <select id="region">
+                  <option value="north">北方主食型</option>
+                  <option value="jiangzhe">江浙清淡型</option>
+                  <option value="guangdong">广东清汤型</option>
+                  <option value="chuanyu" selected>川渝下饭型</option>
+                  <option value="universal">全国通用</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>忌口 / 备注</span>
+              <textarea
+                id="notes"
+                rows="3"
+                placeholder="例如：乳糖不耐受、不吃牛肉、晚上训练、早餐想更省时间"
+              ></textarea>
+            </label>
+
+            <div class="actions">
+              <button type="submit" class="primary-btn">生成今日方案</button>
+              <button type="button" id="reset-btn" class="secondary-btn">恢复默认</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-head">
+            <h2>今日饮食方案</h2>
+            <p>基础热量负责兜底，食堂版菜单和 AI 助手负责把建议变成你今天能执行的饭。</p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card accent">
+              <span>每日建议热量</span>
+              <strong id="calories">0</strong>
+              <small>kcal / day</small>
+            </article>
+            <article class="stat-card">
+              <span>蛋白质</span>
+              <strong id="protein">0g</strong>
+              <small>优先保证恢复和饱腹感</small>
+            </article>
+            <article class="stat-card">
+              <span>碳水</span>
+              <strong id="carbs">0g</strong>
+              <small>兼顾训练表现和日常状态</small>
+            </article>
+            <article class="stat-card">
+              <span>脂肪</span>
+              <strong id="fat">0g</strong>
+              <small>别太低，控制质量更重要</small>
+            </article>
+          </div>
+
+          <div class="summary-card">
+            <h3>计划摘要</h3>
+            <p id="summary-text">填写左侧档案后，这里会生成一版更接地气的饮食方向。</p>
+          </div>
+
+          <div class="quick-meta">
+            <div class="meta-pill">
+              <span>今日主场景</span>
+              <strong id="scenario-label">学校食堂</strong>
+            </div>
+            <div class="meta-pill">
+              <span>预算建议</span>
+              <strong id="budget-label">省钱型</strong>
+            </div>
+            <div class="meta-pill">
+              <span>每餐区间</span>
+              <strong id="meal-budget">0 kcal</strong>
+            </div>
+          </div>
+
+          <div class="meal-plan">
+            <div class="meal-plan-head">
+              <h3>一日饮食安排</h3>
+              <span id="plan-tag">未生成</span>
+            </div>
+            <div id="meal-list" class="meal-list"></div>
+          </div>
+
+          <div class="swap-card">
+            <div class="meal-plan-head">
+              <h3>低成本平替</h3>
+              <span class="inline-tag">更现实</span>
+            </div>
+            <div id="swap-list" class="swap-list"></div>
+          </div>
+
+          <div class="ai-panel">
+            <div class="meal-plan-head">
+              <h3>AI 主助手</h3>
+              <span id="ai-status" class="status-pill">待命中</span>
+            </div>
+
+            <p class="ai-intro">
+              你直接问真实问题就行，比如“今天食堂只有红烧肉和鸡腿”“训练后只能点外卖”“预算 20 元怎么安排”。
+            </p>
+
+            <div class="prompt-chips">
+              <button type="button" class="chip-btn" data-prompt="如果我今天只能点外卖，帮我配一套更适合减脂的组合。">
+                外卖怎么选
+              </button>
+              <button type="button" class="chip-btn" data-prompt="今晚 8 点训练，预算 20 元，训练前后怎么吃更合适？">
+                训练前后怎么吃
+              </button>
+              <button type="button" class="chip-btn" data-prompt="食堂只有鸡腿、米饭、青菜和鸡蛋，怎么凑一顿高蛋白版？">
+                食堂省钱版
+              </button>
+            </div>
+
+            <label class="ai-input-wrap">
+              <span>用户问题</span>
+              <textarea
+                id="ai-prompt"
+                rows="4"
+                placeholder="例如：我今天早餐只喝了豆浆，中午在食堂吃了两荤一素，晚上训练后还饿，帮我补一顿省钱版。"
+              ></textarea>
+            </label>
+
+            <div class="actions">
+              <button type="button" id="ask-ai-btn" class="primary-btn">生成 AI 建议</button>
+            </div>
+
+            <div id="ai-output" class="ai-output empty">
+              <p>这里会显示更贴近现实的分析、执行建议、每餐替代菜单和风险提醒。</p>
+            </div>
+
+            <p class="fine-print">
+              AI 建议仅作饮食辅助参考，不替代医生或临床营养师的诊断。
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
